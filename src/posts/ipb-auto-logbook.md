@@ -18,7 +18,7 @@ Untuk menyelesaikan persoalan tersebut, proyek open-source **IPB Auto Logbook** 
     <div>
       <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
         <span class="media-badge media-badge-image">RELEASE TERBARU</span>
-        <span style="font-family: 'Fira Code', monospace; color: var(--color-yellow); font-size: 0.85rem; font-weight: 600;" class="media-badge">v2.1.0</span>
+        <span style="font-family: 'Fira Code', monospace; color: var(--color-yellow); font-size: 0.85rem; font-weight: 600;" class="media-badge">TERBARU</span>
       </div>
       <h3 style="margin: 0 0 4px 0; font-size: 1.25rem; color: var(--color-text);">Unduh IPB Auto Logbook</h3>
       <p style="margin: 0; font-size: 0.9rem; color: var(--color-text-muted);">
@@ -26,31 +26,31 @@ Untuk menyelesaikan persoalan tersebut, proyek open-source **IPB Auto Logbook** 
       </p>
     </div>
     <div>
-      <a href="https://github.com/insanansharyrasul/ipb_auto_logbook/releases/tag/v2.1.0" target="_blank" rel="noopener noreferrer" class="installer-btn">
+      <a href="https://github.com/insanansharyrasul/ipb_auto_logbook/releases/latest" target="_blank" rel="noopener noreferrer" class="installer-btn">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
           <polyline points="7 10 12 15 17 10"></polyline>
           <line x1="12" y1="15" x2="12" y2="3"></line>
         </svg>
-        Buka Halaman Rilis v2.1.0
+        Buka Halaman Rilis Terbaru
       </a>
     </div>
   </div>
 
   <div class="installer-platforms">
-    <a href="https://github.com/insanansharyrasul/ipb_auto_logbook/releases/download/v2.1.0/IPB-Auto-Logbook-Chrome-Extension.zip" class="installer-pill" target="_blank" rel="noopener noreferrer">
+    <a href="https://github.com/insanansharyrasul/ipb_auto_logbook/releases/latest/download/IPB-Auto-Logbook-Chrome-Extension.zip" class="installer-pill" target="_blank" rel="noopener noreferrer">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="21.17" y1="8" x2="12" y2="8"/><line x1="3.95" y1="6.06" x2="8.54" y2="14"/><line x1="10.88" y1="21.94" x2="15.46" y2="14"/></svg>
       Chrome Extension (.zip)
     </a>
-    <a href="https://github.com/insanansharyrasul/ipb_auto_logbook/releases/download/v2.1.0/IPB-Auto-Logbook-Windows.zip" class="installer-pill" target="_blank" rel="noopener noreferrer">
+    <a href="https://github.com/insanansharyrasul/ipb_auto_logbook/releases/latest/download/IPB-Auto-Logbook-Windows.zip" class="installer-pill" target="_blank" rel="noopener noreferrer">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>
       Windows Standalone (.zip)
     </a>
-    <a href="https://github.com/insanansharyrasul/ipb_auto_logbook/releases/download/v2.1.0/IPB-Auto-Logbook-macOS.zip" class="installer-pill" target="_blank" rel="noopener noreferrer">
+    <a href="https://github.com/insanansharyrasul/ipb_auto_logbook/releases/latest/download/IPB-Auto-Logbook-macOS.zip" class="installer-pill" target="_blank" rel="noopener noreferrer">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.62-.75 1.04-1.8 0.92-2.85-.9.04-2 .6-2.65 1.35-.58.67-1.09 1.74-.95 2.77 1.01.08 2.06-.52 2.68-1.27z"/></svg>
       macOS Standalone (.zip)
     </a>
-    <a href="https://github.com/insanansharyrasul/ipb_auto_logbook/releases/download/v2.1.0/IPB-Auto-Logbook-Linux.tar.gz" class="installer-pill" target="_blank" rel="noopener noreferrer">
+    <a href="https://github.com/insanansharyrasul/ipb_auto_logbook/releases/latest/download/IPB-Auto-Logbook-Linux.tar.gz" class="installer-pill" target="_blank" rel="noopener noreferrer">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
       Linux Standalone (.tar.gz)
     </a>
@@ -119,7 +119,7 @@ Metode Chrome Extension adalah opsi yang paling direkomendasikan karena Anda tid
 
 ### Langkah Pemasangan Ekstensi
 
-1. Unduh arsip `IPB-Auto-Logbook-Chrome-Extension.zip` dari [halaman rilis v2.1.0](https://github.com/insanansharyrasul/ipb_auto_logbook/releases/tag/v2.1.0).
+1. Unduh arsip `IPB-Auto-Logbook-Chrome-Extension.zip` dari [halaman rilis terbaru](https://github.com/insanansharyrasul/ipb_auto_logbook/releases/latest).
 2. Ekstrak berkas zip tersebut ke salah satu folder di komputer Anda.
 3. Buka browser Google Chrome, lalu buka alamat `chrome://extensions/`.
 4. Aktifkan sakelar **Developer mode** (Mode Pengembang) di pojok kanan atas.
