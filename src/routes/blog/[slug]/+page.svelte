@@ -95,7 +95,7 @@
 				alt={post.title}
 				width="1200"
 				height="630"
-				class="w-full max-h-[420px] object-cover rounded-lg mt-6 border border-border"
+				class="w-full max-h-[420px] object-contain rounded-lg mt-6 border border-border"
 			/>
 		{/if}
 

@@ -69,13 +69,8 @@
 	.blog-cover {
 		width: 100%;
 		height: 100%;
-		object-fit: cover;
+		object-fit: contain;
 		display: block;
-		transition: transform 0.4s ease;
-	}
-
-	.blog-card:hover .blog-cover {
-		transform: scale(1.02);
 	}
 
 	.blog-body {
