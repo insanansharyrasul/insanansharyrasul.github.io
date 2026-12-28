@@ -18,7 +18,6 @@ Untuk menyelesaikan persoalan tersebut, proyek open-source **IPB Auto Logbook** 
     <div>
       <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
         <span class="media-badge media-badge-image">RELEASE TERBARU</span>
-        <span style="font-family: 'Fira Code', monospace; color: var(--color-yellow); font-size: 0.85rem; font-weight: 600;" class="media-badge">TERBARU</span>
       </div>
       <h3 style="margin: 0 0 4px 0; font-size: 1.25rem; color: var(--color-text);">Unduh IPB Auto Logbook</h3>
       <p style="margin: 0; font-size: 0.9rem; color: var(--color-text-muted);">
@@ -71,18 +70,13 @@ IPB Auto Logbook menyediakan beberapa keunggulan teknis yang memudahkan pengisia
 4. **Parsing CSV Fleksibel**: Menggunakan pustaka *PapaParse* yang toleran terhadap spasi berlebih, baris kosong, maupun tanda petik.
 5. **Penyimpanan Berkas Lampiran**: Memanfaatkan *IndexedDB* pada browser agar berkas bukti tetap tersimpan rapi selama antrean pengisian berjalan.
 
-<figure>
-  <img src="/blog/ipb-auto-logbook/app-showcase.webp" alt="Preview Tampilan Aplikasi Desktop dan Chrome Extension di Portal IPB" width="2880" height="1800" class="rounded-lg border border-border w-full" />
-  <figcaption>Preview Tampilan Aplikasi di Portal IPB</figcaption>
-</figure>
-
 ## Persiapan Berkas Data CSV
 
 Sebelum menjalankan otomatisasi, siapkan satu berkas spreadsheet dan simpan dengan format **CSV (Comma Separated Values)**.
 
 ### Format Kolom Wajib
 
-Berkas CSV harus memiliki **8 nama kolom** (ditulis dengan huruf kecil):
+Berkas CSV harus memiliki **8 nama kolom** (ditulis dengan huruf kecil), ditambah kolom `dosen` yang bersifat opsional:
 
 | Nama Kolom   | Keterangan                                            | Contoh Nilai                            |
 | :----------- | :---------------------------------------------------- | :-------------------------------------- |
@@ -94,8 +88,9 @@ Berkas CSV harus memiliki **8 nama kolom** (ditulis dengan huruf kecil):
 | `tipe`       | Jenis kegiatan (`offline`, `online`, atau `hybrid`)   | `offline`                               |
 | `lokasi`     | Lokasi spesifik tempat kegiatan berlangsung           | `SC IPB Kampus Dramaga`                 |
 | `berita`     | Kategori aktivitas (`kegiatan`, `ujian`, `bimbingan`) | `kegiatan`                              |
+| `dosen`      | *Opsional.* Dosen tambahan khusus baris ini, pisahkan dengan `;` | `Dr. Tony Irawan, S.E., M.App.Ec.` |
 
-Format berkas bukti yang didukung meliputi `.png`, `.jpeg`, `.jpg`, dan `.pdf`.
+Format berkas bukti yang didukung meliputi `.png`, `.jpeg`, `.jpg`, dan `.pdf`. Dosen di kolom `dosen` ditambahkan ke dosen yang sudah diisi di konfigurasi, bukan menggantikannya.
 
 ### Contoh Isi Berkas data.csv
 
@@ -137,12 +132,29 @@ Metode Chrome Extension adalah opsi yang paling direkomendasikan karena Anda tid
 2. Masuk ke menu kegiatan: **Aktivitas Kampus Merdeka** di tautan `https://studentportal.ipb.ac.id/Kegiatan/AktivitasKampusMerdeka`.
 3. Perhatikan pojok kanan atas halaman portal. Anda akan melihat sebuah tombol mengambang (*floating action button*) ekstensi. Klik ikon tombol tersebut untuk menampilkan panel kontrol otomatisasi. Jika belum muncul, muat ulang (refresh) halaman tab Anda.
 4. Masukkan parameter konfigurasi kegiatan:
-   - **Dosen**: Masukkan nama lengkap dosen penggerak persis seperti yang tertulis pada opsi dropdown portal.
+   - **Dosen**: Masukkan nama lengkap dosen penggerak persis seperti yang tertulis pada daftar pilihan di portal. Jika lebih dari satu, pisahkan dengan `;`.
    - **Row Number (Baris)**: Nomor ID kegiatan yang ada di kolom paling kiri (`No`) tabel utama kegiatan.
    - **Semester**: Keterangan semester pada kolom `Tahun Semester` (misalnya `2026/2027 Semester Genap`).
 5. Unggah berkas `data.csv` yang telah disiapkan.
 6. Pilih berkas-berkas foto/dokumen bukti pendukung sesuai dengan nama yang tercantum di kolom `file` pada CSV.
 7. Klik tombol **Mulai Pengisian**. Ekstensi akan secara otomatis membuka jendela modal form, mengisi setiap kolom secara berurutan, melampirkan berkas bukti, dan menekan tombol simpan hingga semua baris selesai diproses.
+
+Ekstensi baru lanjut ke entri berikutnya setelah entri sebelumnya muncul di daftar log portal. Jika penyimpanan tidak bisa dipastikan, proses akan berhenti. Periksa portal terlebih dahulu, lalu tekan **Mulai Pengisian** lagi untuk melanjutkan.
+
+### Menghapus Entri yang Salah atau Duplikat
+
+1. Buka halaman daftar logbook dari kegiatan Anda di portal.
+2. Buka panel ekstensi, lalu pilih tab **Hapus Log**. Jika daftar entri belum muncul, tekan tombol **↻**.
+3. Cari entri berdasarkan tanggal, keterangan, lokasi, atau dosen. Anda bisa memilih entri satu per satu, atau menekan **Pilih Duplikat** untuk menandai salinan dengan waktu dan keterangan yang sama.
+4. Tekan **Hapus Terpilih**. Entri berlabel **Terkunci** tidak dapat dihapus.
+
+<figure>
+  <img src="/blog/ipb-auto-logbook/chrome-extension-hapus-log.webp" alt="Tab Hapus Log di panel Chrome Extension dengan kolom filter, tombol pilih duplikat, dan tombol hapus" width="780" height="1073" class="rounded-lg border border-border w-full" style="max-width: 390px; margin-inline: auto;" />
+  <figcaption>Tab Hapus Log sebelum halaman daftar logbook dibuka</figcaption>
+</figure>
+
+> [!WARNING]
+> Tombol **Hapus Semua** menghapus semua entri yang masih bisa dihapus pada logbook tersebut. Periksa kembali kegiatan yang sedang dibuka sebelum menekannya.
 
 ## Cara Menggunakan Opsi 2: Desktop GUI (PyQt6)
 
@@ -158,19 +170,57 @@ python gui_app.py
 uv run python gui_app.py
 ```
 
+Aplikasi memakai Microsoft Edge atau Google Chrome yang sudah terpasang. Jika keduanya tidak ada, pasang Chromium milik Playwright (langkah ini membutuhkan Python):
+
+```bash
+pip install playwright==1.57.0
+playwright install chromium
+```
+
 ### Navigasi Tab Desktop GUI
 
 Aplikasi Desktop terbagi dalam 4 tab navigasi utama:
 
-1. **Tab Config**: Untuk mengisi informasi kredensial login portal mahasiswa, nama dosen penggerak, nomor baris kegiatan, semester, dan memilih lokasi berkas CSV di komputer.
-2. **Tab Logbook Data**: Menyajikan tabel visual interaktif untuk memeriksa kembali isi data CSV sebelum proses otomatisasi dijalankan. Anda dapat melihat apakah tanggal, jam, maupun nama berkas bukti sudah sesuai.
-3. **Tab Run**: Tempat untuk menekan tombol mulai/berhenti proses otomatisasi, dilengkapi dengan indikator *progress bar* dan rekaman log aktivitas real-time.
+1. **Tab Configuration**: Untuk mengisi akun portal, dosen penggerak, nomor baris kegiatan, semester, lokasi berkas CSV, dan opsi pengisian. Konfigurasi bisa disimpan dan dimuat kembali, tetapi password tidak ikut disimpan.
+2. **Tab Logbook Data**: Tabel untuk memeriksa dan mengubah isi CSV sebelum otomatisasi dijalankan. Tekan **Save CSV** setelah mengubah data agar perubahannya ikut diproses.
+3. **Tab Run**: Tempat untuk memulai atau menghentikan proses, lengkap dengan *progress bar*, log aktivitas, dan daftar baris yang gagal.
 4. **Tab About**: Berisi informasi versi aplikasi, lisensi, serta pengembang proyek.
 
 <figure>
-  <img src="/blog/ipb-auto-logbook/desktop-gui.webp" alt="Preview Tampilan Desktop GUI IPB Auto Logbook" width="2880" height="1800" class="rounded-lg border border-border w-full" />
-  <figcaption>Preview Tampilan Desktop GUI IPB Auto Logbook</figcaption>
+  <img src="/blog/ipb-auto-logbook/desktop-gui-config.webp" alt="Tab Configuration dengan bagian Account, Logbook, Data Source, dan Options" width="2880" height="1800" class="rounded-lg border border-border w-full" />
+  <figcaption>Tab Configuration</figcaption>
 </figure>
+
+<figure>
+  <img src="/blog/ipb-auto-logbook/desktop-gui-logbook-data.webp" alt="Tab Logbook Data berisi tabel baris logbook dari data.csv" width="2880" height="1730" class="rounded-lg border border-border w-full" />
+  <figcaption>Tab Logbook Data, termasuk kolom Dosen Tambahan</figcaption>
+</figure>
+
+### Opsi Pengisian
+
+| Opsi | Fungsi |
+| :--- | :----- |
+| **Mode** | `Human` mengisi formulir lewat browser dan menjadi pilihan bawaan. `Experimental` mengirim data langsung ke portal lewat HTTP. |
+| **Skip baris yang sudah ada di portal** | Melewati baris yang tanggal, jam, dan keterangannya sudah tercatat di portal. Aktif secara bawaan. |
+| **Headless** | Menjalankan browser tanpa menampilkan jendelanya. |
+| **Save Delay (s)** | Jeda setelah setiap penyimpanan pada mode `Human`. |
+| **Request Delay (ms)** | Rentang jeda acak antar-pengiriman pada mode `Experimental`, bawaannya 300 sampai 800 ms. |
+
+> [!WARNING]
+> Gunakan mode `Human` jika tidak sedang terburu-buru. Mode `Experimental` bisa terkena *rate limit* bila jedanya terlalu kecil, dan bisa gagal jika struktur formulir portal berubah.
+
+### Menjalankan dan Mengulang Baris yang Gagal
+
+Tekan **Start** di tab Run untuk memulai. Jika ada kolom konfigurasi yang belum benar, aplikasi akan mengarahkan Anda ke kolom tersebut.
+
+<figure>
+  <img src="/blog/ipb-auto-logbook/desktop-gui-run.webp" alt="Tab Run dengan tombol Start, progress bar, dan log aktivitas" width="2880" height="1730" class="rounded-lg border border-border w-full" />
+  <figcaption>Tab Run sebelum otomatisasi dimulai</figcaption>
+</figure>
+
+Baris yang bermasalah muncul di daftar **Failed & Unprocessed Entries** setelah proses selesai. Perbaiki datanya di tab Logbook Data bila perlu, pilih baris yang ingin diulang, lalu tekan **Retry**. Daftar ini juga bisa disimpan lewat **Export to CSV**.
+
+Untuk baris berstatus **Gagal Simpan**, cek portal terlebih dahulu karena entrinya mungkin sudah masuk.
 
 ## Cara Menggunakan Opsi 3: Terminal CLI
 
@@ -185,13 +235,15 @@ uv run python main.py
 ```
 
 Skrip CLI akan meminta input konfigurasi secara bertahap:
+- Mode pengisian (`human` atau `experimental`).
+- Pilihan untuk melewati baris yang sudah ada di portal.
 - Username dan Password portal mahasiswa (karakter kata sandi disamarkan saat diketik demi keamanan).
-- Nama Dosen Penggerak.
+- Nama Dosen Penggerak (pisahkan dengan `;` jika lebih dari satu).
 - Nomor Baris kegiatan.
 - Keterangan Semester.
 - Alamat path berkas data CSV logbook.
 
-Driver browser Chromium akan terbuka secara otomatis di latar belakang untuk melakukan pengisian formulir.
+Setelah itu, browser akan terbuka secara otomatis untuk melakukan pengisian. Sama seperti aplikasi desktop, CLI memakai Edge atau Chrome, lalu Chromium milik Playwright jika keduanya tidak tersedia.
 
 ## Panduan Parameter Konfigurasi Kegiatan
 
@@ -199,12 +251,12 @@ Agar otomatisasi dapat menemukan baris kegiatan yang tepat pada tabel portal, pe
 
 | Parameter              | Cara Menemukannya di Portal Mahasiswa                                                                                    | Contoh Input yang Tepat            |
 | :--------------------- | :----------------------------------------------------------------------------------------------------------------------- | :--------------------------------- |
-| **Dosen**              | Masuk ke detail Kegiatan $\rightarrow$ Log $\rightarrow$ Tambah. Salin nama lengkap dosen dari opsi dropdown.            | `Jeffrey Einstein, S.Komp., Ph.D.` |
+| **Dosen**              | Masuk ke detail Kegiatan → Log → Tambah. Salin nama lengkap dosen dari daftar centang, pisahkan dengan `;` jika lebih dari satu. | `Jeffrey Einstein, S.Komp., Ph.D.` |
 | **Row Number (Baris)** | Angka pada kolom paling kiri (`No`) di tabel utama aktivitas. Gunakan angka ID baris, bukan urutan yang dihitung manual. | `1`                                |
 | **Semester**           | Teks pada kolom `Tahun Semester` di tabel utama aktivitas. Harus ditulis sama persis.                                    | `2026/2027 Semester Genap`         |
 
 > [!IMPORTANT]
-> Mesin otomatisasi menggabungkan nilai `Row Number` dan `Semester` (dengan format `<Row Number> <Semester>`) untuk mengidentifikasi dan mengklik tombol detail pada baris kegiatan yang benar di portal.
+> `Row Number` dan `Semester` wajib diisi. Keduanya harus cocok secara utuh dengan kolom `No` dan `Tahun Semester`, dan logbook hanya dibuka jika tepat satu baris yang cocok.
 
 ## Video Panduan Lengkap
 
